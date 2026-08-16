@@ -198,16 +198,58 @@ p {
     letter-spacing: 1px;
 }
 
-/* ================= RESPONSIVE (UNTUK HP) ================= */
-@media (max-width: 768px) {
+/* =========================================
+    RESPONSIVE DESIGN 
+   ========================================= */
+
+/* 1. Aturan Dasar: Mencegah elemen keluar dari batas layar */
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* 2. Mengatur batas mentok layar & jarak aman (Padding) di kiri-kanan */
+.main-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%; /* Memberi jarak 5% dari pinggir layar apapun */
+    overflow-x: hidden; /* Mencegah layar bisa di-geser/scroll ke samping */
+}
+
+/* 3. Tampilan TABLET & LAPTOP KECIL (Lebar layar maksimal 1024px) */
+@media screen and (max-width: 1024px) {
     .bento-container {
-        grid-template-columns: 1fr; /* Jadi tumpukan 1 kolom di HP */
-    }
-    .about-box {
-        grid-column: span 1; 
-    }
-    .bottom-footer {
-        flex-direction: column; 
+        /* Memaksa susunan menjadi 1 kolom (atas-bawah) agar teks/gambar tidak tergencet */
+        grid-template-columns: 1fr;
         gap: 20px;
+    }
+}
+
+/* 4. Tampilan SEMUA JENIS HP (Lebar layar maksimal 768px) */
+@media screen and (max-width: 768px) {
+    .top-nav {
+        flex-direction: column; /* Menyusun foto & tombol contact ke bawah */
+        text-align: center;
+        gap: 15px;
+    }
+
+    .bottom-footer {
+        flex-direction: column; /* Menyusun copyright, ikon, dan nama ke bawah */
+        text-align: center;
+        gap: 15px;
+    }
+
+    .bento-box {
+        padding: 20px; /* Ruang kosong di dalam kotak dikecilkan sedikit untuk HP */
+    }
+
+    .skill-tags {
+        justify-content: center; /* Menengahkan tombol-tombol skill di HP */
     }
 }
