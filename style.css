@@ -1,0 +1,213 @@
+/* Mengatur font standar Apple/Sistem agar sangat mulus (seperti Inter di Figma/Stitch) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; 
+}
+
+/* Warna latar belakang sangat gelap, dan design */
+body {
+    background-color: #0a0a0a; 
+    color: #ededed;
+    display: flex;
+    justify-content: center;
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 950px; 
+    padding: 40px 20px;
+}
+
+/* ================= HEADER (NAVBAR) ================= */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-contact-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.nav-contact-btn:hover {
+    color: #aaaaaa;
+}
+
+/* ================= GRID & BENTO BOX ================= */
+.bento-container {
+    display: grid;
+    /* INI KUNCI UTAMANYA: Kolom kiri 1 bagian, kolom kanan 1.8 bagian */
+    grid-template-columns: 1fr 1.8fr; 
+    gap: 20px;
+}
+
+.bento-box {
+    background-color: #141414; /* Warna kotak sedikit lebih terang dari background */
+    border: 1px solid #27272a; /* Garis pinggir tegas tapi redup */
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.about-box {
+    grid-column: span 2;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: -0.5px; /* Jarak huruf dirapatkan sedikit agar terlihat elegan */
+}
+
+p {
+    color: #a1a1aa;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ================= SKILLS TAGS ================= */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 12px;
+}
+
+.tag {
+    background-color: #27272a;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #3f3f46; /* Detail kecil: border dalam tombol skill */
+}
+
+/* ================= PROJECT BOX ================= */
+.project-box {
+    padding: 0; /* Hapus padding agar gambar menabrak ujung tepi kotak */
+    position: relative; /* Menjadi jangkar untuk teks yang melayang */
+    overflow: hidden; 
+    display: flex;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* Teknik overlay: Teks diposisikan mutlak di bawah, diberi latar gradasi hitam */
+.project-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(10,10,10, 0.95) 0%, rgba(10,10,10, 0) 100%);
+}
+
+.view-project-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.view-project-btn:hover {
+    color: #aaaaaa;
+}
+
+/* Desain Kotak Experience */
+.experience-box {
+    grid-column: span 2; /* Agar kotaknya memanjang dari kiri ke kanan */
+}
+
+.exp-list {
+    color: #a1a1aa;
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-left: 20px; /* Memberi jarak pada bullet point */
+}
+
+.exp-list strong {
+    color: #ffffff; /* Menebalkan dan memutihkan teks judul pengalaman */
+}
+
+/* ================= FOOTER ================= */
+.bottom-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #27272a; 
+    color: #a1a1aa;
+    font-size: 0.85rem;
+}
+
+.social-icons a {
+    color: #a1a1aa;
+    font-size: 1.2rem;
+    margin: 0 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #ffffff;
+}
+
+.footer-name {
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ================= RESPONSIVE (UNTUK HP) ================= */
+@media (max-width: 768px) {
+    .bento-container {
+        grid-template-columns: 1fr; /* Jadi tumpukan 1 kolom di HP */
+    }
+    .about-box {
+        grid-column: span 1; 
+    }
+    .bottom-footer {
+        flex-direction: column; 
+        gap: 20px;
+    }
+}
